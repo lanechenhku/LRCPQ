@@ -49,6 +49,10 @@ test_that("rectification methods follow chapter 6.3.2", {
   expect_equal(rectify_w(w2, "B"), c(0, 0, 0.3, 1))
   expect_equal(rectify_w(w2, "C"), c(0, 0, 0.3, 1))
   expect_equal(rectify_w(c(1, 2), "A"), c(1, 2))
+  # method C may zero the negatives only, and all-negative input gives zeros
+  expect_equal(rectify_w(c(-0.1, 2, 8), "C"), c(0, 2, 8))
+  expect_equal(rectify_w(c(-1, 2, 8), "C"), c(0, 2, 8))
+  expect_equal(rectify_w(c(-2, -1), "C"), c(0, 0))
 })
 
 test_that("tag-set LRCQ returns one calibrated estimate per tag in tight LD", {
