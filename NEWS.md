@@ -1,4 +1,4 @@
-# lrcpq (development version)
+# lrcpq 0.3.2
 
 * `rectify_w(method = "C")`: the cutoff may now be 0, so when the smallest positive estimate already exceeds the negative mass only the negatives are zeroed (previously that positive was zeroed too); all-negative input returns zeros, and `NA` entries are left as `NA`. Documentation states that C preserves the sum of the estimates only approximately.
 * Real-data vignette: counts updated to the current LRCQ and LRCP papers.
