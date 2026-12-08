@@ -158,18 +158,19 @@ for (chr in 1:22) {
 With OpenBLAS, one chromosome takes minutes to an hour, depending on its
 size. Results in the LRCQ paper:
 
-- 881 tags (638 loci) enriched above the background at FDR 5%, 222 of them
-  at Bonferroni level;
-- 1,799 tags (1,145 loci) with W > 0 at FDR 5%;
+- 699 tags (530 loci) enriched above the uniform expectation at FDR 5%, 180
+  of them at Bonferroni level;
+- 1,529 tags (1,027 loci) with W > 0 at FDR 5%;
 - phenome-wide h2 is 3-5 times enriched in coding, conserved, TSS and 5' UTR
   annotations (`lrcq_annot_regression()`), and depleted in repressed
   chromatin.
 
 ## 6. Stage 4: LRCP genome-wide
 
-The LRCP paper screens enriched LD clumps (7,793 tags) and tests all
-30.2 million distal pairs at least 5 Mb apart with the conditional test.
-`lrcp_screen()` calibrates the p-values against a simulated separable null:
+The LRCP paper screens the 1,529 LD-clump tags with W > 0 at LRCQ FDR 5% and
+tests all 1.16 million distal pairs at least 5 Mb apart with the conditional
+test. `lrcp_screen()` also calibrates the p-values against a simulated
+separable null:
 
 ```{r}
 scr <- lrcp_screen(Zt, window, R_list, chr, pos, n, G, 1094844, C,
@@ -179,9 +180,9 @@ head(scr$pairs[order(scr$pairs$p_cal), ])
 
 Results in the LRCP paper:
 
-- 17 pairs at FDR 5% (12 at Bonferroni level), against 23 million flagged by
-  naive correlation;
-- 113 links at P < 1e-5, forming 19 modules.
+- 525 pairs at FDR 5% with the normal reference (80 at Bonferroni level),
+  against 468,935 pairs flagged at Bonferroni level by naive correlation;
+- 403 links at P < 1e-5, forming 14 modules.
 
 Gene-level burden tests (`lrcp_gene()`) work on modules. Strong single pairs
 such as TP53 x MDM2 are reported with a bootstrap p-value and their class

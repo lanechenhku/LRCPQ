@@ -1,3 +1,8 @@
+# lrcpq 0.3.2
+
+* `rectify_w(method = "C")`: the cutoff may now be 0, so when the smallest positive estimate already exceeds the negative mass only the negatives are zeroed (previously that positive was zeroed too); all-negative input returns zeros, and `NA` entries are left as `NA`. Documentation states that C preserves the sum of the estimates only approximately.
+* Real-data vignette: counts updated to the current LRCQ and LRCP papers.
+
 # lrcpq 0.3.1
 
 * **Nonnegative score-test null** (`score_null = "nonneg"`, the new default; matches the LRCQ paper). For tags whose projected uniform null `w_null1` is negative (about 5% of tags in Pan-UKB, from LD shared between clumps and reference-panel r² noise), the score test now evaluates its cumulants at the nonnegative per-SNP enrichment closest to the background-filled plug-in whose projected mean equals `w_null1`. 0.3.0 set the tag's own plug-in to the negative value, which made the genetic covariance indefinite. Tags with a nonnegative null, and all `p_gt0` tests, are unchanged. `score_null = "plugin"` gives the 0.3.0 behaviour.

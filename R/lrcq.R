@@ -14,9 +14,12 @@
 #' \describe{
 #'   \item{A}{zero every element \eqn{\le |\min(\hat w)|}.}
 #'   \item{B}{zero all negatives plus the same number of smallest positives.}
-#'   \item{C}{zero all elements up to the cutoff \eqn{c} at which the sum of
-#'     positives in \eqn{(0, c]} is closest to the absolute sum of negatives
-#'     (ties to the lower cutoff).}
+#'   \item{C}{zero all negatives and the smallest positives up to the cutoff
+#'     \eqn{c} at which the sum of positives in \eqn{(0, c]} is closest to the
+#'     absolute sum of negatives (ties to the lower cutoff; the cutoff may be 0,
+#'     zeroing negatives only). This approximately preserves \eqn{\sum\hat w};
+#'     exact preservation is not possible with a hard threshold in general. If
+#'     there are no positive estimates, every element is set to 0.}
 #' }
 #' @param w Estimated enrichment.
 #' @param method One of \code{"none"}, \code{"A"}, \code{"B"}, \code{"C"},
@@ -37,15 +40,15 @@ rectify_w <- function(w, method = c("none", "A", "B", "C", "zero")) {
     small <- pos[order(w[pos])][seq_len(k)]
     out[c(neg, small)] <- 0
   } else if (method == "C") {
-    total_neg <- -sum(w[neg])
+    total_neg <- -sum(w[neg], na.rm = TRUE)
     pos <- which(w > 0)
     sp <- sort(w[pos])
-    cs <- cumsum(sp)
+    cs <- c(0, cumsum(sp))
     # cutoff whose cumulative positive mass is closest to the negative mass
-    # (ties go to the lower cutoff)
+    # (ties go to the lower cutoff; j = 1 zeroes the negatives only)
     j <- which.min(abs(cs - total_neg))
-    cutoff <- sp[j]
-    out[w <= cutoff] <- 0
+    cutoff <- c(0, sp)[j]
+    out[!is.na(w) & w <= cutoff] <- 0
   }
   out
 }
